@@ -1,5 +1,7 @@
 {
   "app": {
+        "must_verify": "You must be verified to add products",
+
     "welcome": "Welcome",
         "wel": "Welcome",
      "Your Products":"Your Products", 
@@ -31,7 +33,9 @@
     "shop": "Shop",
     "about": "About",
     "home": "Home",
-    "home": "Home",
+
+    "verify":"Get certified",
+    "statue":"statue",
     "name": "Full name",
     "slug": "Shop name",    
     "create": "Create A Seller Account",
@@ -84,7 +88,6 @@
       "processing": "Processing..."
     }
 
-
   },
     "dashboard": {
       "title": "Admin Dashboard",
@@ -109,6 +112,72 @@
   "certification": "Certification",
   "view_profile": "View Profile"
 }
+,
+  "docs": {
+    "upload_title": "Upload Your Documents",
+    "type": "Document Type",
+    "type_placeholder": "e.g. ID Card, License",
+    "choose_file": "Choose File",
+    "upload_btn": "Upload",
+    "your_docs": "Your Uploaded Documents",
+    "file": "File",
+    "status": "Status",
+    "view": "View",
+    "pending": "Pending",
+    "approved": "Approved",
+    "rejected": "Rejected"
+  }
+
+,
+"about": {
+    "title": "About Our Marketplace",
+    "intro_1": "Welcome to our online marketplace — a platform built to connect buyers and sellers in a simple, secure, and transparent way.",
+    "intro_2": "Whether you're here to shop, sell, or grow your business, our mission is to provide a smooth experience for everyone.",
+    "intro_3": "We believe in empowering local sellers, promoting trust, and making online commerce accessible to all.",
+
+    "become_seller_title": "How to Become a Seller",
+    "become_seller_intro": "Becoming a seller on our platform is easy and open to everyone. Follow these steps to get started:",
+    "become_seller_step1": "Create a Seller Account — Register using your email and basic information.",
+    "become_seller_step2": "Complete Your Profile — Add your name, location, and contact details.",
+    "become_seller_step3": "Upload Your Documents — Provide valid identification to verify your identity.",
+    "become_seller_step4": "Wait for Approval — Our team reviews your documents to ensure authenticity.",
+    "become_seller_step5": "Start Selling — Once verified, you can add products and manage your shop.",
+
+    "cert_title": "Seller Certification",
+    "cert_intro": "Certification is an important part of building trust between sellers and buyers. Certified sellers enjoy increased visibility, better credibility, and access to more features.",
+    "cert_how_title": "How Certification Works",
+    "cert_step1": "Upload Required Documents — ID card, business license, or other valid documents.",
+    "cert_step2": "Document Review — Our team checks authenticity and completeness.",
+    "cert_step3": "Certification Status — You may receive one of the following:",
+    "cert_pending": "Pending — Your documents are under review.",
+    "cert_verified": "Verified — You are officially certified.",
+    "cert_rejected": "Rejected — Your documents were invalid or incomplete.",
+    "cert_end": "Once certified, you can add products, manage your shop, and receive messages from buyers.",
+
+    "values_title": "Our Values",
+    "value_trust": "Trust — We verify sellers to ensure a safe shopping environment.",
+    "value_transparency": "Transparency — Clear communication between buyers and sellers.",
+    "value_accessibility": "Accessibility — Anyone can join and start selling.",
+    "value_support": "Support — Our team is here to help you grow.",
+
+    "terms_title": "Terms & Responsibilities",
+    "term_1": "Sellers must provide accurate product information.",
+    "term_2": "Fake or misleading documents will result in account suspension.",
+    "term_3": "Buyers and sellers must communicate respectfully.",
+    "term_4": "Illegal or prohibited items are not allowed on the platform.",
+    "term_5": "We reserve the right to remove any content that violates our policies.",
+    "terms_end": "By using our platform, you agree to follow these guidelines to maintain a safe and fair marketplace for everyone."
+  }
+,  
+"footer": {
+    "brand": "Lizym",
+    "description": "Your one-stop shop for everything you need.",
+    "follow_us": "Follow Us",
+    "facebook": "Facebook",
+    "instagram": "Instagram",
+    "twitter": "Twitter",
+    "rights": "© 2026 Lizym. All rights reserved."
+  }
 
 
 

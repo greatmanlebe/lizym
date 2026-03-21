@@ -4,7 +4,8 @@
 import type { Product } from '../types/Product'
 import { useCart } from '../composables/usercart'
 
-const props = defineProps<{ product: Product }>()
+const props = defineProps<{ product: Product}>()
+
 const { add } = useCart()
 
 function openModal() {
@@ -17,12 +18,12 @@ function openModal() {
     <div class="product-image" @click="openModal">
                  <img :src="`/img/${product.image}`"             
                    alt="Product Image" 
-                   style="width: 400px;"
-              class="product-image" />
+              />
     </div>
 
     <div class="product-info">
       <span class="product-category">{{ product.category }}</span>
+              <!--<span class="product-category">{{ seller.location}}</span> -->     
       <h3 class="product-name" @click="openModal">{{ product.name }}</h3>
       <span class="product-price">FCFA  {{ Number($props.product.price || 0).toFixed(2) }}</span>
 

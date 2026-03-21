@@ -29,7 +29,7 @@ public function show(Seller $seller)
     public function approve(Seller $seller)
     {
         $seller->update([
-            'certification_status' => 'verified'
+            'certification_status' => 'Certified'
         ]);
 
         return back();
@@ -38,7 +38,7 @@ public function show(Seller $seller)
     public function reject(Seller $seller)
     {
         $seller->update([
-            'certification_status' => 'rejected'
+            'certification_status' => 'Rejected'
         ]);
 
         return back();

@@ -1,5 +1,7 @@
 {
   "app": {
+        "must_verify": "Vous devez être vérifié pour ajouter des produits",
+
     "welcome": "Bienvenue dans notre boutique",
             "wel": "Bienvenue, ",
     "login": "Connexion",
@@ -26,6 +28,8 @@
     "price": "Prix",
     "description": "Description",
     "delete": "Supprimer",
+        "statue":"statue",
+        "verify":"Se faire certifier",
     "edit": "Modifier",
     "save": "Enregistrer",
     "about": "Apropos",
@@ -37,7 +41,7 @@
     "learn more": "En savoir plus",
     "Become a partner":"Devenez partenaire",
         "text": "Découvrez des produits exceptionnels à des prix imbattables",
-    "home": "Acceuil"
+    "home": "Accueil"
   },
 "validation": {
     "email_taken": "Cet email est déjà utilisé.",
@@ -109,6 +113,73 @@
   "certification": "Certification",
   "view_profile": "Voir le profil"
 }
+,
+  "docs": {
+    "upload_title": "Télécharger Vos Documents",
+    "type": "Type de Document",
+    "type_placeholder": "ex : Carte d'identité, Licence",
+    "choose_file": "Choisir un Fichier",
+    "upload_btn": "Télécharger",
+    "your_docs": "Vos Documents Téléchargés",
+    "file": "Fichier",
+    "status": "Statut",
+    "view": "Voir",
+    "pending": "En attente",
+    "approved": "Approuvé",
+    "rejected": "Rejeté"
+  }
+,
+"about": {
+    "title": "À Propos de Notre Marketplace",
+    "intro_1": "Bienvenue sur notre marketplace — une plateforme conçue pour connecter acheteurs et vendeurs de manière simple, sécurisée et transparente.",
+    "intro_2": "Que vous soyez ici pour acheter, vendre ou développer votre activité, notre mission est d'offrir une expérience fluide à tous.",
+    "intro_3": "Nous croyons en l'autonomisation des vendeurs locaux, en la confiance et en l'accessibilité du commerce en ligne.",
+
+    "become_seller_title": "Comment Devenir Vendeur",
+    "become_seller_intro": "Devenir vendeur sur notre plateforme est simple et ouvert à tous. Suivez ces étapes pour commencer :",
+    "become_seller_step1": "Créer un Compte Vendeur — Inscrivez-vous avec votre email et vos informations de base.",
+    "become_seller_step2": "Compléter Votre Profil — Ajoutez votre nom, votre localisation et vos coordonnées.",
+    "become_seller_step3": "Télécharger Vos Documents — Fournissez une pièce d'identité valide pour vérifier votre identité.",
+    "become_seller_step4": "Attendre l'Approbation — Notre équipe vérifie l'authenticité de vos documents.",
+    "become_seller_step5": "Commencer à Vendre — Une fois vérifié, vous pouvez ajouter des produits et gérer votre boutique.",
+
+    "cert_title": "Certification des Vendeurs",
+    "cert_intro": "La certification est essentielle pour instaurer la confiance entre vendeurs et acheteurs. Les vendeurs certifiés bénéficient d'une meilleure visibilité, d'une crédibilité accrue et de plus de fonctionnalités.",
+    "cert_how_title": "Comment Fonctionne la Certification",
+    "cert_step1": "Télécharger les Documents Requis — Carte d'identité, licence commerciale ou autres documents valides.",
+    "cert_step2": "Vérification des Documents — Notre équipe vérifie l'authenticité et la complétude.",
+    "cert_step3": "Statut de Certification — Vous pouvez recevoir l'un des statuts suivants :",
+    "cert_pending": "En attente — Vos documents sont en cours de vérification.",
+    "cert_verified": "Vérifié — Vous êtes officiellement certifié.",
+    "cert_rejected": "Rejeté — Vos documents étaient invalides ou incomplets.",
+    "cert_end": "Une fois certifié, vous pouvez ajouter des produits, gérer votre boutique et recevoir des messages des acheteurs.",
+
+    "values_title": "Nos Valeurs",
+    "value_trust": "Confiance — Nous vérifions les vendeurs pour garantir un environnement sûr.",
+    "value_transparency": "Transparence — Communication claire entre acheteurs et vendeurs.",
+    "value_accessibility": "Accessibilité — Tout le monde peut rejoindre et commencer à vendre.",
+    "value_support": "Support — Notre équipe est là pour vous accompagner.",
+
+    "terms_title": "Conditions & Responsabilités",
+    "term_1": "Les vendeurs doivent fournir des informations exactes sur leurs produits.",
+    "term_2": "Les documents faux ou trompeurs entraîneront la suspension du compte.",
+    "term_3": "Les acheteurs et vendeurs doivent communiquer avec respect.",
+    "term_4": "Les articles illégaux ou interdits sont strictement interdits.",
+    "term_5": "Nous nous réservons le droit de supprimer tout contenu violant nos règles.",
+    "terms_end": "En utilisant notre plateforme, vous acceptez de respecter ces directives pour maintenir un environnement sûr et équitable."
+  }
+  ,
+    "footer": {
+    "brand": "Lizym",
+    "description": "Votre boutique unique pour tout ce dont vous avez besoin.",
+    "follow_us": "Suivez-nous",
+    "facebook": "Facebook",
+    "instagram": "Instagram",
+    "twitter": "Twitter",
+    "rights": "© 2026 Lizym. Tous droits réservés."
+  }
+
+
 }
 
 

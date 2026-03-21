@@ -23,7 +23,7 @@ const props = defineProps({
       :key="c.id"
       class="inbox-item"
     >
-      <Link :href="`/chat/${c.id}`" class="inbox-link">
+      <Link :href="`/message/${c.id}`" class="inbox-link">
         <!-- Avatar Circle -->
         <div class="inbox-avatar">
           {{ c.buyer?.name?.charAt(0)?.toUpperCase() ?? '?' }}

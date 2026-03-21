@@ -57,7 +57,7 @@ Route::middleware([\App\Http\Middleware\SetLocale::class])->group(function () {
     });
 
     Route::get('/home', fn() => Inertia::render('Home'));
-
+    Route::get('/about', fn() => Inertia::render('About'));
 
     /*
     |--------------------------------------------------------------------------
@@ -90,7 +90,7 @@ Route::middleware([\App\Http\Middleware\SetLocale::class])->group(function () {
 
 
         // Buyer chat list
-        Route::get('/chat/chats', function () {
+        Route::get('/message/chats', function () {
             $buyer = auth('web')->user();
 
             $conversations = Conversation::with([
@@ -105,11 +105,11 @@ Route::middleware([\App\Http\Middleware\SetLocale::class])->group(function () {
                 return $c;
             });
 
-            return inertia('chat/Chats', [
+            return inertia('message/Chats', [
                 'conversations' => $conversations,
                  'buyer' => $buyer,
             ]);
-        })->name('chat.chats');
+        })->name('buyer.inbox');
     });
 
 
@@ -212,10 +212,10 @@ Route::middleware('auth:seller')->group(function () {
     | SHARED CHAT ROUTES
     |--------------------------------------------------------------------------
     */
-    Route::get('/chat/{conversation}', [ChatController::class, 'show'])
+    Route::get('/message/{conversation}', [ChatController::class, 'show'])
         ->name('chat.show');
 
-    Route::post('/chat/{conversation}/message', [ChatController::class, 'send'])
+    Route::post('/message/{conversation}/message', [ChatController::class, 'send'])
         ->name('chat.send');
 
 
@@ -224,18 +224,18 @@ Route::middleware('auth:seller')->group(function () {
     | UNIVERSAL CHAT BUTTON
     |--------------------------------------------------------------------------
     */
-    Route::get('/my-chats', function () {
+    Route::get('/mess', function () {
 
         if (auth('seller')->check()) {
             return redirect()->route('seller.inbox');
         }
 
         if (auth('web')->check()) {
-            return redirect()->route('chat.chats');
+            return redirect()->route('buyer.inbox');
         }
 
         return redirect()->route('login');
-    })->name('my-chats');
+    })->name('mychats');
     
 
 

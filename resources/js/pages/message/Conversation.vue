@@ -24,7 +24,7 @@ function scrollToBottom() {
 function send() {
   if (!text.value.trim()) return
 
-  router.post(`/chat/${props.conversation.id}/message`, {
+  router.post(`/message/${props.conversation.id}/message`, {
     message: text.value,
   }, {
     onSuccess: () => {

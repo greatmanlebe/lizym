@@ -19,11 +19,7 @@ const { add } = useCart()
 
       <div class="modal-body" v-if="product">
         <div style="display: grid; gap: 1.5rem;">
-          
-          <img 
-            :src="product.image" 
-            style="width: 100%; border-radius: 0.5rem;" 
-          />
+
           <img :src="`/img/${product.image}`"             
                    alt="Product Image" 
             style="width: 100%; border-radius: 0.5rem;"
@@ -32,13 +28,14 @@ const { add } = useCart()
             <h2 style="font-size: 2rem; margin: 0.5rem 0;">
               {{ product.name }}
             </h2>
-
             <p style="color: #4b5563; line-height: 1.6;">
               {{ product.description }}
             </p>
-
+            <p v-if="product?.seller" style="color: #4b5563; line-height: 1.6;">
+             Localisation: {{ product.seller.location }}
+            </p>
             <div style="font-size: 2rem; color: #111827; margin: 1rem 0;">
-              ${{ product.price }}
+              Fcfa {{ product.price }}
             </div>
 
             <button class="btn btn-primary" @click="$emit('close'), add(product)">

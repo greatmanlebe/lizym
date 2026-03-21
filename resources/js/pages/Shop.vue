@@ -22,13 +22,13 @@ const page = usePage()
 </script>
 
 <template>
-  <AppLayout>
+  <AppLayout>           
+    <HeroSection />
     <main class="main-content">      
-           <HeroSection />
-        <div class="container">
+      <div class="container">
          <CategoryFilters :active="category" @change="category = $event" />
         <ProductGrid :products="filtered" />   
-
-    </div> </main>
+      </div> 
+    </main>
   </AppLayout>
 </template>

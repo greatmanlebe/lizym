@@ -1,8 +1,9 @@
 <template>
   <section class="hero">
     <div class="container">
-      <h2>{{ $t('app.Welcome to Lizym') }}</h2>
-      <p>{{ seller.slug }} {{ $t('app.shop') }}</p>
+
+      <h1>{{ seller.slug }} {{ $t('app.shop') }}</h1>
+      <p>{{ $t('app.Welcome to Lizym') }}</p>
 
     </div>
   </section>

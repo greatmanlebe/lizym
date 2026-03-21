@@ -41,7 +41,7 @@ public function startChat(Request $request)
     }
 
     // Redirect buyer to chat list
-    return redirect('/chat/chats');
+    return redirect('/message/chats');
 }
 
     public function show(Conversation $conversation)
@@ -60,7 +60,7 @@ public function startChat(Request $request)
 
         $messages = $conversation->messages()->orderBy('created_at')->get();
 
-        return inertia('chat/Conversation', [
+        return inertia('message/Conversation', [
             'conversation' => $conversation,
             'messages'     => $messages,
         ]);

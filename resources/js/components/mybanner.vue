@@ -6,7 +6,7 @@
 
       <div class="hero-buttons">
         <Link href="/seller/register" class="btn btn-primary">{{ $t('app.Become a partner') }}</Link>
-        <button class="btn btn-outline">{{ $t('app.learn more') }}</button>
+        <a href="/about"  class="btn btn-outline">{{ $t('app.learn more') }}</a>
       </div>
     </div>
   </section>

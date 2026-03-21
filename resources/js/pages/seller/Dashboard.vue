@@ -18,14 +18,29 @@ const csrf = page.props.csrf_token
         <h1 class="dashboard-title">{{ $t('app.wel') }} {{ seller.name }}</h1>
         <!--<p class="dashboard-subtitle">Seller ID: {{ seller.id }}</p> -->
         <h2 class="dashboard-text">{{ $t('app.statue') }} ; {{ seller.certification_status }}</h2>
-        <a href="/seller/products/create" class="btn-primary add-product-btn">
-          {{ $t('app.+ Add Product') }}
-        </a>
-        <br>
-        <a href="/seller/documents" class="btn-primary add-product-btn">
-          {{ $t('app.+ verify') }}
-        </a>
+          <!-- Only show if seller is verified -->
+          <a
+            v-if="seller.certification_status === 'Certified'"
+            href="/seller/products/create"
+            class="btn-primary add-product-btn"
+          >
+            {{ $t('app.+ Add Product') }}
+          </a>
+
+          <!-- Show this if not verified -->
+           <div v-else>
+              <p style="color: #b91c1c; font-weight: bold; margin-top: 1rem;">
+                {{ $t('app.must_verify') }}
+              </p> 
+                      <br>
+              <a href="/seller/documents" class="btn-primary add-product-btn">
+                {{ $t('app.verify') }}
+              </a>  
+           </div>
+
+
       </section>
+
 
       <!-- Product List -->
       <section class="products-section">
@@ -41,7 +56,7 @@ const csrf = page.props.csrf_token
             :key="product.id"
             class="product-card"
           >
-           <img :src="`/img/${product.image}`"               alt="Product Image"
+           <img :src="`/img/${product.image}`"  alt="Product Image"
               class="product-image" />
             <div class="product-info">
               <h3 class="product-name">{{ product.name }}</h3>

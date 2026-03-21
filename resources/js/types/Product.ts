@@ -6,4 +6,16 @@ export interface Product {
   category: string
   seller_id: number
   description: string
+
+    // Add this:
+  seller?: Seller
+
 }
+export interface Seller {
+  id: number
+  name: string
+  location: string
+  slug: string
+  email: string
+}
+
