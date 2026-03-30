@@ -2,7 +2,7 @@
   <section class="hero">
     <div class="container">
 
-      <h1>{{ seller.slug }} {{ $t('app.shop') }}</h1>
+      <h1>{{ $t('app.swel') }}{{ seller.slug }}</h1>
       <p>{{ $t('app.Welcome to Lizym') }}</p>
 
     </div>

@@ -3,7 +3,8 @@
         "must_verify": "Vous devez être vérifié pour ajouter des produits",
 
     "welcome": "Bienvenue dans notre boutique",
-            "wel": "Bienvenue, ",
+            "wel": "Bienvenue ",
+            "swel": "Bienvenue chez ",
     "login": "Connexion",
          "Your Products":"Vos produits", 
     "slogin": "Connexion a Votre Compte partenaire",

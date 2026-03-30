@@ -17,7 +17,7 @@ const csrf = page.props.csrf_token
       <section class="dashboard-header">
         <h1 class="dashboard-title">{{ $t('app.wel') }} {{ seller.name }}</h1>
         <!--<p class="dashboard-subtitle">Seller ID: {{ seller.id }}</p> -->
-        <h2 class="dashboard-text">{{ $t('app.statue') }} ; {{ seller.certification_status }}</h2>
+        <h2 class="dashboard-text">{{ $t('app.statue') }} : {{ seller.certification_status }}</h2>
           <!-- Only show if seller is verified -->
           <a
             v-if="seller.certification_status === 'Certified'"
