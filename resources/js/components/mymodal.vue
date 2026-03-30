@@ -39,7 +39,7 @@ const { add } = useCart()
             </div>
 
             <button class="btn btn-primary" @click="$emit('close'), add(product)">
-              Add to Cart
+              {{ $t('app.add_to_cart') }}
             </button>
           </div>
 

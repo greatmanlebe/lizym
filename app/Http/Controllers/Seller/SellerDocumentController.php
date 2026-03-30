@@ -48,6 +48,8 @@ class SellerDocumentController extends Controller
         'status' => 'pending',
     ]);
 
-    return back()->with('success', 'Document uploaded successfully');
+return redirect('/seller/dashboard')
+    ->with('message', 'Document uploaded successfully');
+
 }
 }

@@ -9,6 +9,7 @@ use Illuminate\Http\Request;
 use App\Models\Conversation;
 use App\Models\Product;
 use App\Models\Seller;
+use App\Models\Sellershop;
 use App\Models\SellerDocument;
 use App\Http\Controllers\Auth\RegisterController;
 use App\Http\Controllers\Auth\LoginController;
@@ -163,7 +164,8 @@ Route::middleware([\App\Http\Middleware\SetLocale::class])->group(function () {
                     'description' => $request->description,
                 ]);
 
-                return redirect('/seller/dashboard')->with('message', 'Product added successfully!');
+               return redirect('/seller/dashboard')->with('message', 'Product added successfully!');
+                // return back()->with('message', 'Product added successfully!');
             });
 
 
@@ -179,7 +181,8 @@ Route::middleware([\App\Http\Middleware\SetLocale::class])->group(function () {
 
                 $product->delete();
 
-                return redirect('/seller/dashboard')->with('message', 'Product deleted successfully!');
+                //return redirect('/seller/dashboard')->with('message', 'Product deleted successfully!');
+                 return back()->with('message', 'Product deleted successfully!');
             });
 
             // Seller inbox
@@ -198,7 +201,7 @@ Route::middleware('auth:seller')->group(function () {
     | EACH SELLER PAGE
     |--------------------------------------------------------------------------
     */
-    Route::get('/shop/{seller}', function (Seller $seller) {
+    Route::get('/shop/{seller}', function (Sellershop $seller) {
 
         return inertia('shop/Sellershop', [
             'seller' => $seller,
@@ -262,4 +265,10 @@ Route::middleware('auth:seller')->group(function () {
         });
 
 });
+    Route::get('/shop/{seller}', function (Seller $seller) {
 
+        return inertia('shop/Sellershop', [
+            'seller' => $seller,
+            'products' => Product::where('seller_id', $seller->id)->get(),
+        ]);
+    });
