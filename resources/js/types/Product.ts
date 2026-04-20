@@ -8,7 +8,7 @@ export interface Product {
   description: string
 
     // Add this:
-  seller?: Seller
+  seller: Seller
 
 }
 export interface Seller {
@@ -18,4 +18,3 @@ export interface Seller {
   slug: string
   email: string
 }
-

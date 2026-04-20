@@ -17,6 +17,7 @@
             <li><a href="#">{{ $t('footer.facebook') }}</a></li>
             <li><a href="#">{{ $t('footer.instagram') }}</a></li>
             <li><a href="#">{{ $t('footer.twitter') }}</a></li>
+           <li><a href="mailto:greatzcodes@inbox.ru">Greatzcodes@inbox.ru</a></li>
           </ul>
         </div>
 

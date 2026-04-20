@@ -16,16 +16,14 @@ function openModal() {
 <template>
   <div class="product-card">
     <div class="product-image" @click="openModal">
-                 <img :src="`/img/${product.image}`"             
-                   alt="Product Image" 
-              />
+                 <img :src="`/img/${product.image}`"  alt="Product Image" />
     </div>
-
     <div class="product-info">
       <span class="product-category">{{ product.category }}</span>
-              <!--<span class="product-category">{{ seller.location}}</span> -->     
-      <h3 class="product-name" @click="openModal">{{ product.name }}</h3>
-      <span class="product-price">FCFA  {{ Number($props.product.price || 0).toFixed(2) }}</span>
+
+      <h3 class="product-name" @click="openModal">{{ product.name }}</h3>    
+      <p>{{ product.seller?.location || 'Location not available' }}</p> 
+      <span class="product-price">{{ Number($props.product.price || 0) }} FCFA</span>
 
       <button class="add-to-cart" @click="add(product)">
        {{ $t('app.add_to_cart') }}

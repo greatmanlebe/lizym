@@ -3,6 +3,7 @@ import ProductCard from './myproductcard.vue'
 import type { Product } from '../types/Product'
 
 defineProps<{ products: Product[] }>()
+
 </script>
 
 <template>

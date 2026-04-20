@@ -52,8 +52,11 @@ Route::middleware([\App\Http\Middleware\SetLocale::class])->group(function () {
     |--------------------------------------------------------------------------
     */
     Route::get('/', function () {
+        // Get all products with their seller relationship loaded
+        $products = Product::with('seller')->get();
+        
         return Inertia::render('Shop', [
-            'products' => Product::all(),
+            'products' => $products,
         ]);
     });
 
@@ -79,11 +82,14 @@ Route::middleware([\App\Http\Middleware\SetLocale::class])->group(function () {
     */
     Route::middleware('auth:web')->group(function () {
 
-        Route::get('/shop', function () {
-            return Inertia::render('Shop', [
-                'products' => Product::all(),
-            ]);
-        });
+    Route::get('/shop', function () {
+        // Get all products with their seller relationship loaded
+        $products = Product::with('seller')->get();
+        
+        return Inertia::render('Shop', [
+            'products' => $products,
+        ]);
+    });
 
         // Buyer starts chat from checkout
        Route::post('/checkout/start-chat', [ChatController::class, 'startChat'])

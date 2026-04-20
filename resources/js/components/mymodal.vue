@@ -32,7 +32,7 @@ const { add } = useCart()
               {{ product.description }}
             </p>
             <p v-if="product?.seller" style="color: #4b5563; line-height: 1.6;">
-             Localisation: {{ product.seller.location }}
+            {{ product.seller.location }}
             </p>
             <div style="font-size: 2rem; color: #111827; margin: 1rem 0;">
               Fcfa {{ product.price }}
