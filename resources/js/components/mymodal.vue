@@ -35,7 +35,7 @@ const { add } = useCart()
             {{ product.seller.location }}
             </p>
             <div style="font-size: 2rem; color: #111827; margin: 1rem 0;">
-              Fcfa {{ product.price }}
+               {{ product.price }} Fcfa
             </div>
 
             <button class="btn btn-primary" @click="$emit('close'), add(product)">

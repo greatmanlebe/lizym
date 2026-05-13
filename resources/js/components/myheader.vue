@@ -1,33 +1,33 @@
 <script setup lang="ts">
-import { Link, usePage } from '@inertiajs/vue3'
-import { ref, computed } from 'vue'
+import { Link, usePage, router } from '@inertiajs/vue3'
+import { ref, computed, watch } from 'vue' // <-- Critical line
 import { useCart } from '../composables/usercart'
+import { useI18n } from 'vue-i18n'
 
 const { count } = useCart()
-const mobileMenu = ref(false)
-defineEmits(['open-cart'])
-
+const { locale } = useI18n()
 const page = usePage()
 
-// Buyer and seller from Inertia shared props
+const mobileMenu = ref(false)
+const wasClicked = ref(false)
+
 const buyer = computed(() => page.props.auth?.buyer ?? null)
 const seller = computed(() => page.props.auth?.seller ?? null)
 
-import { useI18n } from 'vue-i18n'
-import { router } from '@inertiajs/vue3'
+// Computed for messages
+const serverUnreadCount = computed(() => (page.props as any).unread_messages_count ?? 0)
+const unreadCount = computed(() => wasClicked.value ? 0 : serverUnreadCount.value)
 
-const { locale } = useI18n()
+// Reset clicked state if a NEW message arrives from the server
+watch(serverUnreadCount, (newVal) => {
+  if (newVal > 0) wasClicked.value = false
+})
 
 function toggleLang() {
   const next = locale.value === 'en' ? 'fr' : 'en'
   locale.value = next
-
-  router.get(`/lang/${next}`, {}, {
-    preserveScroll: true,
-    preserveState: true
-  })
+  router.get(`/lang/${next}`, {}, { preserveScroll: true, preserveState: true })
 }
-
 </script>
 
 <template>
@@ -45,7 +45,7 @@ function toggleLang() {
         <div class="header-actions">
           <!-- Cart -->
           <button class="icon-btn" @click="$emit('open-cart')">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor">
               <circle cx="9" cy="21" r="1"></circle>
               <circle cx="20" cy="21" r="1"></circle>
               <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path>
@@ -53,10 +53,13 @@ function toggleLang() {
             <span class="cart-count">{{ count }}</span>
           </button>
           <!-- Chat Button -->
-          <Link href="/mess" class="icon-btn">
+        <Link href="/mess" class="icon-btn" @click="wasClicked = true">
             <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor">
               <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>
             </svg>
+            <span v-if="unreadCount > 0" class="cart-count">
+              {{ unreadCount }}
+            </span>
           </Link>
           <!-- Login icon -->
           <Link href="/login">
@@ -112,5 +115,9 @@ function toggleLang() {
   border-radius: 12px;
   font-weight: 600;
   font-size: 12px;
+}
+.chat-badge {
+  background-color: #ff4d4d; /* Bright red */
+  color: white;
 }
 </style>

@@ -6,6 +6,8 @@ use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 
+
+
 class Seller extends Authenticatable
 {
     use HasFactory, Notifiable;
@@ -17,7 +19,8 @@ class Seller extends Authenticatable
         'location',
         'slug',
         'number',
-                'certification_status',
+        'certification_status',
+        'comment',      
 
     ];
 

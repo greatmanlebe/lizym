@@ -1,6 +1,8 @@
 <?php
+
 namespace App\Http\Controllers\Seller;
 
+use Inertia\Inertia;
 use App\Http\Controllers\Controller;
 use App\Models\Seller;
 use Illuminate\Http\Request;
@@ -16,16 +18,13 @@ class RegisterController extends Controller
 
     public function register(Request $request)
     {
-
-    $request->validate([
+        $request->validate([
             'name' => 'required',
             'location' => 'required',
             'number' => 'required',
-            'slug' => 'required|unique:sellers', // Add the table name
+            'slug' => 'required|unique:sellers',
             'email' => 'required|email|unique:sellers,email',
             'password' => 'required|min:6'
-
-
         ]);
 
         $seller = Seller::create([
@@ -41,5 +40,24 @@ class RegisterController extends Controller
         Auth::guard('seller')->login($seller);
 
         return redirect('/seller/dashboard');
+    }
+
+    /**
+     * Display the Dashboard.
+     * We pass the SPECIFIC seller data and their products.
+     */
+
+ public function updateComment(Request $request)
+    {
+        $request->validate([
+            'seller_id' => 'required|exists:sellers,id',
+            'comment'   => 'nullable|string|max:1000',
+        ]);
+
+        Seller::where('id', $request->seller_id)->update([
+            'comment' => $request->comment,
+        ]);
+
+        return back()->with('success', 'Comment updated successfully.');
     }
 }

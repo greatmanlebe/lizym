@@ -12,6 +12,7 @@ use App\Models\Seller;
 use App\Models\Sellershop;
 use App\Models\SellerDocument;
 use App\Http\Controllers\Auth\RegisterController;
+use App\Http\Controllers\ProductController;
 use App\Http\Controllers\Auth\LoginController;
 
  
@@ -145,6 +146,9 @@ Route::middleware([\App\Http\Middleware\SetLocale::class])->group(function () {
                 ]);
             });
 
+           //Add comment 
+Route::post('/comment/update', [SellerRegister::class, 'updateComment'])
+    ->middleware('auth:seller');
             // Add product page
             Route::get('/products/create', fn() => inertia('seller/Addproducts'));
 
@@ -190,16 +194,24 @@ Route::middleware([\App\Http\Middleware\SetLocale::class])->group(function () {
                 //return redirect('/seller/dashboard')->with('message', 'Product deleted successfully!');
                  return back()->with('message', 'Product deleted successfully!');
             });
-
             // Seller inbox
             Route::get('/inbox', [SellerInboxController::class, 'index'])
                 ->name('seller.inbox');
+
+           // Edit product page
+            // Corrected URI: removed the extra 'seller/'
+            Route::get('/products/{product}/edit', [ProductController::class, 'edit'])->name('products.edit');
+            Route::put('/products/{product}', [ProductController::class, 'update'])->name('products.update');
+            
         });
+
+        
+ 
     });
-Route::middleware('auth:seller')->group(function () {
-    Route::get('/seller/documents', [SellerDocumentController::class, 'index']);
-    Route::post('/seller/documents', [SellerDocumentController::class, 'store']);
-});
+    Route::middleware('auth:seller')->group(function () {
+        Route::get('/seller/documents', [SellerDocumentController::class, 'index']);
+        Route::post('/seller/documents', [SellerDocumentController::class, 'store']);
+    });
 
 
     /*
@@ -207,7 +219,8 @@ Route::middleware('auth:seller')->group(function () {
     | EACH SELLER PAGE
     |--------------------------------------------------------------------------
     */
-    Route::get('/shop/{seller}', function (Sellershop $seller) {
+
+    Route::get('/shop/{seller}', function (Seller $seller) {
 
         return inertia('shop/Sellershop', [
             'seller' => $seller,
@@ -233,21 +246,26 @@ Route::middleware('auth:seller')->group(function () {
     | UNIVERSAL CHAT BUTTON
     |--------------------------------------------------------------------------
     */
-    Route::get('/mess', function () {
+        // routes/web.php
+        Route::get('/mess', function () {
+            $user = auth('seller')->user() ?? auth('web')->user();
+            if (!$user) return redirect()->route('login');
 
-        if (auth('seller')->check()) {
-            return redirect()->route('seller.inbox');
-        }
+            $myId = $user->id;
 
-        if (auth('web')->check()) {
-            return redirect()->route('buyer.inbox');
-        }
+            // Logic: Update messages where I am the RECEIVER.
+            // This means sender_id must NOT be my ID.
+            \App\Models\Message::whereHas('conversation', function ($q) use ($myId) {
+                $q->where('buyer_id', $myId)->orWhere('seller_id', $myId);
+            })
+            ->where('sender_id', '!=', $myId) // <--- THIS PREVENTS SENDER FROM FLIPPING 0 TO 1
+            ->where('is_read', 0)
+            ->update(['is_read' => 1]);
 
-        return redirect()->route('login');
-    })->name('mychats');
-    
-
-
+            return auth('seller')->check() 
+                ? redirect()->route('seller.inbox') 
+                : redirect()->route('buyer.inbox');
+        })->name('mychats');
     //Admin setup
 
         Route::prefix('admin')->group(function () {
@@ -270,11 +288,7 @@ Route::middleware('auth:seller')->group(function () {
             });
         });
 
-});
-    Route::get('/shop/{seller}', function (Seller $seller) {
 
-        return inertia('shop/Sellershop', [
-            'seller' => $seller,
-            'products' => Product::where('seller_id', $seller->id)->get(),
-        ]);
-    });
+        // serach bar
+        Route::get('/search', [ProductController::class, 'index']);
+});

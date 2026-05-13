@@ -21,17 +21,17 @@ import { usePage } from '@inertiajs/vue3'
 const page = usePage()
 const seller = page.props.seller
 const products = page.props.products
+
 </script>
 
 <template>
   <AppLayout>          
      <HeroSection />
     <main class="main-content">      
-
         <div class="container">
-         <CategoryFilters :active="category" @change="category = $event" />
+        <!-- <CategoryFilters :active="category" @change="category = $event" />-->
         <ProductGrid :products="filtered" />   
-
-    </div> </main>
+        </div> 
+    </main>
   </AppLayout>
 </template>

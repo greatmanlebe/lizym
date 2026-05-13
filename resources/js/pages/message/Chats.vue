@@ -33,7 +33,7 @@ const props = defineProps({
         <!-- Text -->
         <div class="inbox-text">
           <div class="inbox-name">
-            {{ c.seller?.name ?? 'Unknown seller' }}
+            {{ c.seller?.slug ?? 'Unknown seller' }}
           </div>
 
           <div class="inbox-preview">

@@ -70,7 +70,7 @@ function startChat() {
       <div class="cart-total">
         <span>Total:</span>
         <span>
-          FCFA {{ cart.reduce((s, i) => s + i.product.price * i.quantity, 0).toFixed(2) }}
+           {{ cart.reduce((s, i) => s + i.product.price * i.quantity, 0).toFixed(2) }} FCFA
         </span>
       </div>
 

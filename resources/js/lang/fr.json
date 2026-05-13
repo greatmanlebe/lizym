@@ -1,8 +1,15 @@
 {
   "app": {
         "must_verify": "Vous devez être vérifié pour ajouter des produits",
-
+"No":"Aucun commentaire enregistré pour l'instant.",
+"Update Biography / Comment":"Mettre à jour la biographie / Commentaire",
     "welcome": "Bienvenue dans notre boutique",
+    "Updating...":"Mise à jour...",
+    "modify":"modifier",
+    "editproduct":"Modifier le produit",
+    "Update":"Mettre à jour",
+    "Your Saved Comment:":"Votre commentaire enregistré :",
+    "Tell":"Parlez à vos clients de votre boutique...",
             "wel": "Bienvenue ",
             "swel": "Bienvenue chez ",
     "login": "Connexion",

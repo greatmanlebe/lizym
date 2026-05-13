@@ -1,7 +1,14 @@
 {
   "app": {
         "must_verify": "You must be verified to add products",
-
+        "Update Biography / Comment":"Update Biography / Comment",
+        "Updating...":"Updating...",
+        "Update":"Update",
+        "Your Saved Comment:":"Your Saved Comment:",
+        "modify":"modify",
+        "editproduct":"Edit product",
+        "Tell":"Tell your customers something about your shop... ",
+"No":"No comment saved yet.",
     "welcome": "Welcome",
         "wel": "Welcome",
         "swel": "Welcome at ",

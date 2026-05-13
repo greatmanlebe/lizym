@@ -2,6 +2,7 @@
 import AppLayout from '../layouts/main.vue'
 import CategoryFilters from '../components/mycategories.vue'
 import ProductGrid from '../components/myproduct.vue'
+import search from '../components/mysearchbar.vue'
 import { ref, computed } from 'vue'
 import type { Product } from '../types/Product'
 import HeroSection from '../components/mybanner.vue'
@@ -23,11 +24,11 @@ const page = usePage()
 
 <template>
   <AppLayout>           
-    <HeroSection />
     <main class="main-content">      
-      <div class="container">
+      <div class="container">                
          <CategoryFilters :active="category" @change="category = $event" />
         <ProductGrid :products="filtered" />   
+ 
       </div> 
     </main>
   </AppLayout>

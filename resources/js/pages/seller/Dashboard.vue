@@ -1,11 +1,33 @@
 <script setup>
-import { usePage } from '@inertiajs/vue3'
-import AppLayout from '@/layouts/main.vue'
+    import { usePage, useForm, Link } from '@inertiajs/vue3'
+    import AppLayout from '@/layouts/main.vue'
 
-const page = usePage()
-const seller = page.props.auth.seller
-const products = page.props.products
-const csrf = page.props.csrf_token
+    const page = usePage()
+    const seller = page.props.auth.seller
+    const products = page.props.products
+    const csrf = page.props.csrf_token
+
+    const form = useForm({
+      seller_id: seller.id,
+      comment: seller.comment,
+    })
+
+    const submit = () => {
+    form.post('/seller/comment/update', {
+        preserveState: false,
+        onSuccess: () => {
+            // Actualisation après succès de la redirection
+            window.location.reload()
+        },
+        onFinish: () => {
+            // Alternative: actualisation après fin de la requête
+            // router.reload({ preserveState: false })
+        }
+    })
+}
+
+
+    defineProps({ products: Array })
 </script>
 
 <template>
@@ -19,14 +41,40 @@ const csrf = page.props.csrf_token
         <!--<p class="dashboard-subtitle">Seller ID: {{ seller.id }}</p> -->
         <h2 class="dashboard-text">{{ $t('app.statue') }} : {{ seller.certification_status }}</h2>
           <!-- Only show if seller is verified -->
-          <a
-            v-if="seller.certification_status === 'Certified'"
-            href="/seller/products/create"
-            class="btn-primary add-product-btn"
-          >
-            {{ $t('app.+ Add Product') }}
-          </a>
+          
+            <div v-if="seller.certification_status === 'Certified'">
+              <div class="product-card" style="margin: 20px auto; max-width: 600px; text-align: left;">
+                  <div class="product-info">
+                      <h3 class="product-name"> {{ $t('app.Your Saved Comment:') }}</h3>
+                      <p class="dashboard-text" style="color: #4a90e2; font-style: italic; margin-bottom: 15px;">
+                          {{ seller.comment || $t('app.No') }}
+                      </p>
+                  </div>
 
+                  <form @submit.prevent="submit" style="display: flex; flex-direction: column; gap: 10px; border-top: 1px solid #eee; pt-15px;">
+                      <h3 class="product-name" style="font-size: 14px; margin-top: 10px;">{{ $t('app.Update Biography / Comment')}}</h3>
+                      <textarea 
+                          v-model="form.comment" 
+                          class="border-gray-300 rounded-md shadow-sm"
+                          style="width: 100%; padding: 10px; border: 1px solid #ddd; border-radius: 8px;"
+                          :placeholder="$t('app.Tell')"
+                          rows="3"
+                      ></textarea>
+                    
+                      <button type="submit" :disabled="form.processing" class="btn-primary" style="width: fit-content; padding: 8px 20px;">
+                          {{ form.processing ? $t('app.Updating...') : $t('app.Update') }}
+                      </button>
+                  </form>
+              </div>
+
+                <a
+                  
+                  href="/seller/products/create"
+                  class="btn-primary add-product-btn"
+                >
+                  {{ $t('app.+ Add Product') }}
+                </a>
+            </div>
           <!-- Show this if not verified -->
            <div v-else>
               <p style="color: #b91c1c; font-weight: bold; margin-top: 1rem;">
@@ -75,7 +123,11 @@ const csrf = page.props.csrf_token
               <button class="btn-danger delete-btn">
                {{ $t('app.delete') }}
               </button>
-            </form>
+              <Link :href="`/seller/products/${product.id}/edit`" class="btn-m">
+                {{ $t('app.modify') }}
+              </Link>
+            </form>              
+
           </div>
         </div>
       </section>
@@ -191,14 +243,32 @@ const csrf = page.props.csrf_token
   background: #e74c3c;
   color: white;
   padding: 10px;
-  width: 100%;
+  width: 49%;
   border: none;
   border-radius: 8px;
   font-size: 15px;
   cursor: pointer;
   transition: 0.2s;
 }
+.btn-m {
+  display: inline-block; /* Important for <a> tags to respect padding/width */
+  text-align: center;
+  text-decoration: none; /* Removes default underline */
+  background: #4a90e2;
+  color: white;
+  padding: 10px;
+  width: 49%;
+  border: none;
+  border-radius: 8px;
+  font-size: 15px;
+  margin-left: 2%;
+  cursor: pointer;
+  transition: 0.2s;
+}
 
+.btn-m:hover {
+  background: #357abd; /* Optional: adds a nice hover effect */
+}
 .btn-danger:hover {
   background: #c0392b;
 }
